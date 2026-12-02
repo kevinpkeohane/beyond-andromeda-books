@@ -176,7 +176,7 @@
       background: var(--card); border: 1px solid var(--border); padding: 1.5rem;
       display: flex; flex-direction: column;
     }
-    .book-cover { width: 100%; aspect-ratio: 2/3; overflow: hidden; margin-bottom: 1.2rem;
+    .book-cover { width: 100%; aspect-ratio: 5/8; overflow: hidden; margin-bottom: 1.2rem;
       border: 1px solid var(--border); background: var(--dark); }
     .book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .book-num { font-family: var(--display); font-size: 0.64rem; font-weight: 700;
@@ -185,6 +185,7 @@
       color: #fff; margin-bottom: 0.4rem; }
     .book-line { font-size: 0.96rem; color: var(--muted); font-style: italic; margin-bottom: 1.1rem; }
     .buy-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+    .edition-note { color: var(--muted); font-size: .92rem; margin-bottom: 1.25rem; }
     .buy {
       font-family: var(--display); font-size: 0.64rem; font-weight: 700;
       letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
@@ -277,13 +278,14 @@
   <div class="wrap">
     <p class="sec-label">The Trilogy</p>
     <h2>The Books</h2>
+    <p class="edition-note">The Definitive Edition covers and descriptions are shown below. Retailer links may still show the previous edition.</p>
     <div class="books-grid">
 
       <div class="book-card">
-        <div class="book-cover"><img src="../covers/genesis-rising.jpg" alt="Genesis Rising — Beyond Andromeda Tome I" loading="lazy" /></div>
+        <div class="book-cover"><img src="../covers/genesis-rising-2nd-ed.jpg" alt="Genesis Rising — Definitive Edition cover" width="1600" height="2560" loading="lazy" /></div>
         <p class="book-num">Beyond Andromeda · Tome I</p>
         <h3 class="book-title">Genesis Rising</h3>
-        <p class="book-line">The birth of a living world. The fall of its first great tower.</p>
+        <p class="book-line">She was sent to create life. She was never meant to give it freedom.</p>
         <div class="buy-row">
           <a href="https://a.co/d/03JqYFyu" class="buy primary" onclick="fbq('track','InitiateCheckout',{content_type:'product',content_name:'Beyond Andromeda Saga',currency:'USD',num_items:1});return true;">Amazon</a>
           <a href="https://www.barnesandnoble.com/w/genesis-rising-kennedy-maceoghain/1151051205" class="buy" onclick="fbq('track','InitiateCheckout',{content_type:'product',content_name:'Beyond Andromeda Saga',currency:'USD',num_items:1});return true;">B&amp;N</a>
@@ -293,10 +295,10 @@
       </div>
 
       <div class="book-card">
-        <div class="book-cover"><img src="../covers/guardian.jpg" alt="The Guardian — Beyond Andromeda Tome II" loading="lazy" /></div>
+        <div class="book-cover"><img src="../covers/guardian-2nd-ed.jpg" alt="The Guardian — Definitive Edition cover" width="1600" height="2560" loading="lazy" /></div>
         <p class="book-num">Beyond Andromeda · Tome II</p>
         <h3 class="book-title">The Guardian</h3>
-        <p class="book-line">She taught a whole people to ask why. Now she must face the answer.</p>
+        <p class="book-line">She taught a civilization to question its gods. Now the gods are coming.</p>
         <div class="buy-row">
           <a href="https://a.co/d/00Oefxo1" class="buy primary" onclick="fbq('track','InitiateCheckout',{content_type:'product',content_name:'Beyond Andromeda Saga',currency:'USD',num_items:1});return true;">Amazon</a>
           <a href="https://www.barnesandnoble.com/w/the-guardian-kennedy-maceoghain/1151051227" class="buy" onclick="fbq('track','InitiateCheckout',{content_type:'product',content_name:'Beyond Andromeda Saga',currency:'USD',num_items:1});return true;">B&amp;N</a>
@@ -305,10 +307,10 @@
       </div>
 
       <div class="book-card">
-        <div class="book-cover"><img src="../covers/open-hand.jpg" alt="The Open Hand — Beyond Andromeda Tome III" loading="lazy" /></div>
+        <div class="book-cover"><img src="../covers/open-hand-2nd-ed.jpg" alt="The Open Hand — Definitive Edition cover" width="1600" height="2560" loading="lazy" /></div>
         <p class="book-num">Beyond Andromeda · Tome III</p>
         <h3 class="book-title">The Open Hand</h3>
-        <p class="book-line">The sealing is broken. The oldest hunger in creation is loose.</p>
+        <p class="book-line">The oldest prison in the universe has been breached. What escapes does not hunger for flesh. It hungers for minds.</p>
         <div class="buy-row">
           <a href="https://a.co/d/0dlRf92R" class="buy primary" onclick="fbq('track','InitiateCheckout',{content_type:'product',content_name:'Beyond Andromeda Saga',currency:'USD',num_items:1});return true;">Amazon</a>
           <a href="https://www.barnesandnoble.com/w/the-open-hand-kennedy-maceoghain/1151051274" class="buy" onclick="fbq('track','InitiateCheckout',{content_type:'product',content_name:'Beyond Andromeda Saga',currency:'USD',num_items:1});return true;">B&amp;N</a>
