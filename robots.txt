@@ -1,0 +1,5 @@
+# robots.txt for beyondandromeda-books.com
+User-agent: *
+Allow: /
+
+Sitemap: https://beyondandromeda-books.com/sitemap.xml
