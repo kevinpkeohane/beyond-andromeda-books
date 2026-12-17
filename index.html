@@ -130,7 +130,7 @@
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
       text-align: center;
-      padding: 8rem 2rem 5rem;
+      padding: clamp(6rem, 10vh, 8rem) 1.25rem 3.5rem;
       position: relative; z-index: 1; overflow: hidden;
     }
     .hero::before {
@@ -151,7 +151,7 @@
         transparent 70%);
       filter: blur(40px);
     }
-    .hero-content { position: relative; z-index: 1; }
+    .hero-content { position: relative; z-index: 1; width: min(100%, 70rem); }
     .hero-label {
       font-family: var(--display);
       font-size: 0.65rem;
@@ -159,11 +159,11 @@
       letter-spacing: 0.35em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 1.8rem;
+      margin-bottom: 1.15rem;
     }
     .hero h1 {
       font-family: var(--display);
-      font-size: clamp(2.6rem, 8vw, 7rem);
+      font-size: clamp(1.9rem, 8vw, 6rem);
       font-weight: 300;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -185,17 +185,18 @@
       text-transform: uppercase;
       color: var(--muted);
       margin-top: 0.6rem;
-      margin-bottom: 3rem;
+      margin-bottom: 1.5rem;
     }
     .hero-tagline {
       font-size: clamp(1rem, 2vw, 1.3rem);
       font-style: italic;
       color: var(--muted);
       max-width: 600px;
-      margin: 0 auto 3.5rem;
+      margin: 0 auto 1.65rem;
       line-height: 1.65;
     }
     .hero-tagline em { color: var(--cream); font-style: normal; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: center; }
     .btn {
       display: inline-block;
       font-family: var(--display);
@@ -275,7 +276,7 @@
     /* ── BOOKS ── */
     .books { background: var(--void); }
     .books-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
       gap: 2rem; margin-top: 1rem;
     }
     .book-card {
@@ -364,65 +365,54 @@
     }
     .buy-btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
 
-    /* ── REVIEWS CAROUSEL ── */
-    .reviews { background: var(--black); }
-    .carousel { position: relative; max-width: 860px; margin: 1rem auto 0; }
-    .carousel-track {
-      display: flex;
-      overflow: hidden;
-      scroll-behavior: smooth;
-      scroll-snap-type: x mandatory;
-    }
-    .carousel-slide {
-      min-width: 100%;
-      scroll-snap-align: center;
-      padding: 0.5rem;
-    }
-    .review-card {
-      background: var(--card);
+    /* ── HERO REVIEWS ── */
+    .hero-reviews {
+      max-width: 45rem;
+      margin: 1.65rem auto 0;
+      padding: 0.9rem clamp(0.8rem, 3vw, 2.2rem) 0.65rem;
+      scroll-margin-top: 5rem;
+      background: rgba(11,12,26,0.66);
       border: 1px solid var(--border);
-      padding: 2.5rem 2.5rem;
-      text-align: center;
-      display: flex; flex-direction: column; align-items: center;
-      min-height: 320px; justify-content: center;
     }
-    .review-stars {
-      color: var(--gold);
-      font-size: 1.15rem; letter-spacing: 0.28em;
-      margin-bottom: 1.1rem;
+    .hero-reviews h2 {
+      color: var(--gold-light); font: 700 0.65rem/1.5 var(--display);
+      letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 0.55rem;
     }
-    .review-stars .half { opacity: 0.55; }
+    .carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .carousel-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+    .carousel.is-ready .carousel-track { display: grid; overflow: visible; }
+    .carousel.is-ready .carousel-slide { grid-area: 1 / 1; align-self: center; }
+    .carousel.is-ready .carousel-slide:not([data-active]) { visibility: hidden; }
     .review-quote {
-      font-size: clamp(1.05rem, 2vw, 1.25rem); font-style: italic;
-      color: var(--cream); line-height: 1.6; max-width: 34em;
+      color: var(--cream); font-size: clamp(0.94rem, 2vw, 1.1rem);
+      font-style: italic; line-height: 1.5; max-width: 60ch; margin-inline: auto;
     }
-    .review-meta {
-      margin-top: 1.6rem; font-family: var(--display);
-      font-size: 0.72rem; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--gold);
+    .review-meta, .review-book {
+      font: 600 0.77rem/1.35 var(--display); color: var(--muted);
     }
-    .review-book {
-      margin-top: 0.25rem; font-size: 0.85rem; color: var(--muted);
-    }
+    .review-meta { margin-top: 0.6rem; color: var(--gold-light); }
+    .review-book { margin-top: 0.25rem; }
+    .review-meta a { color: inherit; text-underline-offset: 0.18em; }
+    .review-disclosure { font-weight: 400; }
+    .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 0.65rem; margin-top: 0.35rem; }
+    .carousel-controls[hidden] { display: none; }
     .carousel-btn {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      background: none; border: 1px solid var(--border); color: var(--muted);
-      width: 44px; height: 44px; cursor: pointer; font-size: 1.2rem;
-      transition: color 0.2s, border-color 0.2s; z-index: 5;
+      display: grid; place-items: center; width: 44px; height: 44px;
+      border: 1px solid transparent; background: none; color: var(--gold-light);
+      cursor: pointer; font: 1.6rem/1 var(--display);
     }
-    .carousel-btn:hover { color: var(--cream); border-color: var(--gold); }
-    .carousel-prev { left: -1rem; }
-    .carousel-next { right: -1rem; }
-    .carousel-dots { text-align: center; margin-top: 1.4rem; }
-    .carousel-dot {
-      display: inline-block; width: 9px; height: 9px; margin: 0 5px;
-      border-radius: 50%; background: var(--border); cursor: pointer;
-      transition: background 0.2s;
-    }
-    .carousel-dot.active { background: var(--crimson); }
-    .carousel-brand {
-      text-align: center; color: var(--muted); font-size: 0.8rem;
-      font-style: italic; margin-top: 2.2rem;
+    .carousel-btn:hover, .carousel-btn:focus-visible { border-color: var(--gold); }
+    .carousel-count { min-width: 3.25rem; font: 600 0.78rem/1 var(--display); color: var(--muted); }
+    .carousel-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .carousel-source { font: 600 0.75rem/1.4 var(--display); }
+    .carousel-source a { color: var(--muted); text-underline-offset: 0.18em; }
+    @media (max-width: 600px) {
+      .hero { padding-top: 5.4rem; }
+      .hero-label { letter-spacing: 0.19em; }
+      .hero-author { margin-bottom: 1.1rem; }
+      .hero-tagline { margin-bottom: 1.3rem; }
+      .hero-actions .btn { padding-inline: 1.45rem; }
+      .hero-reviews { margin-top: 1.3rem; }
     }
 
     /* ── ILLUSTRATIONS ── */
@@ -541,8 +531,7 @@
     .audio-feature audio { display: block; width: min(100%, 640px); margin: 1rem 0; }
     .audio-spoiler { color: #b5c5d4; font-family: var(--display); font-size: .86rem; line-height: 1.6; }
     .audio-feature a { color: var(--gold-light); text-underline-offset: .2em; }
-    .hero-listen { margin-left: .65rem; }
-    @media (max-width: 600px) { .audio-feature { grid-template-columns: 1fr; } .audio-feature img { width: 120px; } .hero-listen { margin: .8rem 0 0; } }
+    @media (max-width: 600px) { .audio-feature { grid-template-columns: 1fr; } .audio-feature img { width: 120px; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     /* ── RESPONSIVE ── */
@@ -556,6 +545,11 @@
       .newsletter-form { flex-direction: column; }
       .newsletter-form input { border-right: 1px solid var(--border); border-bottom: none; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 380px) {
+      nav { gap: 0.55rem; padding-inline: 0.8rem; }
+      .nav-logo { font-size: 0.68rem; letter-spacing: 0.12em; white-space: nowrap; }
+      .nav-cta { padding-inline: 0.65rem; letter-spacing: 0.12em; white-space: nowrap; }
     }
   </style>
   <link rel="canonical" href="https://beyondandromeda-books.com/" />
@@ -681,8 +675,102 @@
       Marooned to build a world across four billion years —<br>
       now the people they made are learning to say no to their gods.
     </p>
-    <a href="#books" class="btn btn-fill">Begin the Saga</a>
-    <a href="#deep-dive" class="btn hero-listen">Listen to the Deep Dive</a>
+    <div class="hero-actions">
+      <a href="#books" class="btn btn-fill">Begin the Saga</a>
+      <a href="#deep-dive" class="btn">Listen to the Deep Dive</a>
+    </div>
+    <div class="hero-reviews carousel" id="reviews" role="region" aria-roledescription="carousel" aria-labelledby="reviewTitle">
+      <h2 id="reviewTitle">What Readers Are Saying</h2>
+      <div class="carousel-track" id="reviewTrack" tabindex="0" aria-label="Reader reviews">
+        <div class="carousel-slide" data-active>
+          <blockquote class="review-quote">&ldquo;I could hardly put this down, even when I really needed to. &hellip; This time it made me want to start the next in the series.&rdquo;</blockquote>
+          <p class="review-meta">5 out of 5 stars · <a href="https://www.amazon.com/portal/customer-reviews/srp/-/RELYHVMM6C0G3/ref=cm_cr_dp_d_rvw_ttl?_encoding=UTF8&amp;ie=UTF8">Amazon Kindle review</a></p>
+          <p class="review-book">Genesis Rising · Tome I <span class="review-disclosure">· Reviewer received a complimentary copy</span></p>
+        </div>
+
+        <!-- GENESIS RISING -->
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;An absolutely unforgettable sci-fi epic. Blends breathtaking world-building, deep philosophical ideas, and an emotional story that stays with you long after the final page. &hellip; A spectacular start to what promises to be an incredible series. Highly recommended!&rdquo;</blockquote>
+          <p class="review-meta">— Akinade Benazir · Goodreads</p>
+          <p class="review-book">Genesis Rising · Tome I</p>
+        </div>
+
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;What surprised me most wasn't the science, it was the quiet relationship between Anya and Xi'an. &hellip; The prose is elegant, the ideas are ambitious, and the emotional moments feel earned.&rdquo;</blockquote>
+          <p class="review-meta">— Mary Ann · Goodreads</p>
+          <p class="review-book">Genesis Rising · Tome I</p>
+        </div>
+
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;I came to this book prepared to be annoyed by the science and left taking notes instead. &hellip; I've read a lot of &lsquo;hard&rsquo; sci-fi that gets the vocabulary right and the feeling wrong. This one gets the feeling right.&rdquo;</blockquote>
+          <p class="review-meta">— Bogo · Goodreads</p>
+          <p class="review-book">Genesis Rising · Tome I</p>
+        </div>
+
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;Marketed as sci-fi but reads as much like a creation myth as anything with a starship in it. That blend is exactly my thing.&rdquo;</blockquote>
+          <p class="review-meta">— Aaron Ramsey · Goodreads</p>
+          <p class="review-book">Genesis Rising · Tome I</p>
+        </div>
+
+        <!-- THE GUARDIAN -->
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;This is the volume where the mythological scaffolding pays off most clearly. &hellip; The drought chapter is as good a fictional treatment of theodicy as I've assigned to a class in years.&rdquo;</blockquote>
+          <p class="review-meta">— Jack Taylor · Goodreads</p>
+          <p class="review-book">The Guardian · Tome II</p>
+        </div>
+
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;After finishing the first book, I wondered if the sequel could maintain that same sense of wonder. It absolutely did. &hellip; By the end, I knew this series was building toward something extraordinary.&rdquo;</blockquote>
+          <p class="review-meta">— Jane Grey · Goodreads</p>
+          <p class="review-book">The Guardian · Tome II</p>
+        </div>
+
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;The drought/shrine chapter is the best depiction of restraint-as-miracle I've read anywhere. A god who does nothing, on purpose, as the actual point.&rdquo;</blockquote>
+          <p class="review-meta">— Jessie Meenan · Goodreads</p>
+          <p class="review-book">The Guardian · Tome II</p>
+        </div>
+
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;Now it's sci-fi, political drama, and religious text all at once, and somehow none of the three genres crowd each other out. This is the book I'd hand someone to prove genre blending can work.&rdquo;</blockquote>
+          <p class="review-meta">— Aaron Ramsey · Goodreads</p>
+          <p class="review-book">The Guardian · Tome II</p>
+        </div>
+
+        <!-- THE OPEN HAND -->
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;This is one of the most satisfying conclusions I've read in years. &hellip; The idea that the greatest strength comes from ordinary people choosing one another is incredibly moving. A remarkable ending to an unforgettable trilogy.&rdquo;</blockquote>
+          <p class="review-meta">— Jane Grey · Goodreads</p>
+          <p class="review-book">The Open Hand · Tome III</p>
+        </div>
+
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;Everything comes together here. &hellip; Few science fiction series manage to end with this much emotional impact. I finished the final page wishing I could experience the entire trilogy again for the first time.&rdquo;</blockquote>
+          <p class="review-meta">— Michael Thompson · Goodreads</p>
+          <p class="review-book">The Open Hand · Tome III</p>
+        </div>
+
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;Four billion years of &lsquo;I'd rather be lonely than use you&rsquo; pays off completely. Cried more than once. Worth every page.&rdquo;</blockquote>
+          <p class="review-meta">— Sarah James · Goodreads</p>
+          <p class="review-book">The Open Hand · Tome III</p>
+        </div>
+
+        <div class="carousel-slide">
+          <blockquote class="review-quote">&ldquo;Cried at my kitchen table finishing this. Glad I stuck with the trilogy, my favorite book of the year, genre aside.&rdquo;</blockquote>
+          <p class="review-meta">— Anthony · Goodreads</p>
+          <p class="review-book">The Open Hand · Tome III</p>
+        </div>
+      </div>
+      <div class="carousel-controls" hidden>
+        <button class="carousel-btn carousel-prev" type="button" aria-label="Previous review" aria-controls="reviewTrack">&lsaquo;</button>
+        <span class="carousel-count" aria-hidden="true"></span>
+        <button class="carousel-btn carousel-next" type="button" aria-label="Next review" aria-controls="reviewTrack">&rsaquo;</button>
+      </div>
+      <p class="carousel-status" role="status" aria-atomic="true"></p>
+      <p class="carousel-source"><a href="https://www.goodreads.com/author/show/71342521.Kennedy_MacEoghain">More on Goodreads</a></p>
+    </div>
   </div>
 </section>
 
@@ -837,136 +925,6 @@
   </div>
 </section>
 
-<!-- REVIEWS -->
-<section class="reviews" id="reviews">
-  <div class="container">
-    <p class="section-label">Praise</p>
-    <h2 class="section-title">What Readers Are Saying</h2>
-    <div class="divider"></div>
-    <div class="carousel">
-      <div class="carousel-track" id="reviewTrack">
-
-        <!-- GENESIS RISING -->
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.42" data-book="Genesis Rising · Tome I">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;An absolutely unforgettable sci-fi epic. Blends breathtaking world-building, deep philosophical ideas, and an emotional story that stays with you long after the final page. &hellip; A spectacular start to what promises to be an incredible series. Highly recommended!&rdquo;</p>
-            <p class="review-meta">— Akinade Benazir · Goodreads</p>
-            <p class="review-book">Genesis Rising · Tome I · <span class="star-note"></span></p>
-          </div>
-        </div>
-
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.42" data-book="Genesis Rising · Tome I">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;What surprised me most wasn't the science, it was the quiet relationship between Anya and Xi'an. &hellip; The prose is elegant, the ideas are ambitious, and the emotional moments feel earned.&rdquo;</p>
-            <p class="review-meta">— Mary Ann · Goodreads</p>
-            <p class="review-book">Genesis Rising · Tome I</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.42" data-book="Genesis Rising · Tome I">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;I came to this book prepared to be annoyed by the science and left taking notes instead. &hellip; I've read a lot of &lsquo;hard&rsquo; sci-fi that gets the vocabulary right and the feeling wrong. This one gets the feeling right.&rdquo;</p>
-            <p class="review-meta">— Bogo · Goodreads</p>
-            <p class="review-book">Genesis Rising · Tome I</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.42" data-book="Genesis Rising · Tome I">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;Marketed as sci-fi but reads as much like a creation myth as anything with a starship in it. That blend is exactly my thing.&rdquo;</p>
-            <p class="review-meta">— Aaron Ramsey · Goodreads</p>
-            <p class="review-book">Genesis Rising · Tome I</p>
-          </div>
-        </div>
-
-        <!-- THE GUARDIAN -->
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.77" data-book="The Guardian · Tome II">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;This is the volume where the mythological scaffolding pays off most clearly. &hellip; The drought chapter is as good a fictional treatment of theodicy as I've assigned to a class in years.&rdquo;</p>
-            <p class="review-meta">— Jack Taylor · Goodreads</p>
-            <p class="review-book">The Guardian · Tome II</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.77" data-book="The Guardian · Tome II">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;After finishing the first book, I wondered if the sequel could maintain that same sense of wonder. It absolutely did. &hellip; By the end, I knew this series was building toward something extraordinary.&rdquo;</p>
-            <p class="review-meta">— Jane Grey · Goodreads</p>
-            <p class="review-book">The Guardian · Tome II</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.77" data-book="The Guardian · Tome II">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;The drought/shrine chapter is the best depiction of restraint-as-miracle I've read anywhere. A god who does nothing, on purpose, as the actual point.&rdquo;</p>
-            <p class="review-meta">— Jessie Meenan · Goodreads</p>
-            <p class="review-book">The Guardian · Tome II</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.77" data-book="The Guardian · Tome II">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;Now it's sci-fi, political drama, and religious text all at once, and somehow none of the three genres crowd each other out. This is the book I'd hand someone to prove genre blending can work.&rdquo;</p>
-            <p class="review-meta">— Aaron Ramsey · Goodreads</p>
-            <p class="review-book">The Guardian · Tome II</p>
-          </div>
-        </div>
-
-        <!-- THE OPEN HAND -->
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.65" data-book="The Open Hand · Tome III">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;This is one of the most satisfying conclusions I've read in years. &hellip; The idea that the greatest strength comes from ordinary people choosing one another is incredibly moving. A remarkable ending to an unforgettable trilogy.&rdquo;</p>
-            <p class="review-meta">— Jane Grey · Goodreads</p>
-            <p class="review-book">The Open Hand · Tome III</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.65" data-book="The Open Hand · Tome III">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;Everything comes together here. &hellip; Few science fiction series manage to end with this much emotional impact. I finished the final page wishing I could experience the entire trilogy again for the first time.&rdquo;</p>
-            <p class="review-meta">— Michael Thompson · Goodreads</p>
-            <p class="review-book">The Open Hand · Tome III</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.65" data-book="The Open Hand · Tome III">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;Four billion years of &lsquo;I'd rather be lonely than use you&rsquo; pays off completely. Cried more than once. Worth every page.&rdquo;</p>
-            <p class="review-meta">— Sarah James · Goodreads</p>
-            <p class="review-book">The Open Hand · Tome III</p>
-          </div>
-        </div>
-
-        <div class="carousel-slide">
-          <div class="review-card" data-rating="4.65" data-book="The Open Hand · Tome III">
-            <div class="review-stars"></div>
-            <p class="review-quote">&ldquo;Cried at my kitchen table finishing this. Glad I stuck with the trilogy, my favorite book of the year, genre aside.&rdquo;</p>
-            <p class="review-meta">— Anthony · Goodreads</p>
-            <p class="review-book">The Open Hand · Tome III</p>
-          </div>
-        </div>
-
-      </div>
-      <button class="carousel-btn carousel-prev" aria-label="Previous review" onclick="moveCarousel(-1)">&lsaquo;</button>
-      <button class="carousel-btn carousel-next" aria-label="Next review" onclick="moveCarousel(1)">&rsaquo;</button>
-      <div class="carousel-dots" id="reviewDots"></div>
-    </div>
-    <p class="carousel-brand"><a href="https://www.goodreads.com/author/show/71342521.Kennedy_MacEoghain">See all reviews on Goodreads</a></p>
-  </div>
-</section>
-
-
 <!-- AUTHOR -->
 <section class="author" id="author">
   <div class="container">
@@ -1022,60 +980,37 @@
 
   <script>
     (function () {
+      var carousel = document.getElementById('reviews');
       var track = document.getElementById('reviewTrack');
-      if (!track) return;
-      var slides = Array.prototype.slice.call(track.children);
-      var dotsBox = document.getElementById('reviewDots');
+      var slides = Array.from(track.children);
+      var controls = carousel.querySelector('.carousel-controls');
+      var count = carousel.querySelector('.carousel-count');
+      var status = carousel.querySelector('.carousel-status');
       var current = 0;
-      var timer = null;
 
-      // Render star ratings from each card's data-rating attribute
-      slides.forEach(function (slide) {
-        var card = slide.querySelector('.review-card');
-        if (!card) return;
-        var r = parseFloat(card.getAttribute('data-rating')) || 0;
-        var stars = card.querySelector('.review-stars');
-        if (!stars) return;
-        var html = '';
-        for (var i = 1; i <= 5; i++) {
-          if (r >= i - 0.25) html += '\u2605';
-          else if (r >= i - 0.75) html += '<span class="half">\u2605</span>';
-          else html += '<span class="half">\u2605</span>';
-        }
-        stars.innerHTML = html + ' <span style="font-size:0.75em;letter-spacing:0;color:var(--muted)">' + r.toFixed(2) + '</span>';
-      });
-
-      function buildDots() {
-        dotsBox.innerHTML = '';
-        slides.forEach(function (_, i) {
-          var d = document.createElement('span');
-          d.className = 'carousel-dot' + (i === current ? ' active' : '');
-          d.addEventListener('click', function () { goTo(i); restart(); });
-          dotsBox.appendChild(d);
+      function show(index, announce) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach(function (slide, i) {
+          slide.toggleAttribute('data-active', i === current);
         });
+        count.textContent = (current + 1) + ' / ' + slides.length;
+        if (announce) {
+          status.textContent = 'Review ' + (current + 1) + ' of ' + slides.length + '. ' +
+            Array.from(slides[current].children, function (item) { return item.textContent.trim(); }).join(' ');
+        }
       }
 
-      function goTo(i) {
-        current = (i + slides.length) % slides.length;
-        track.scrollTo({ left: current * track.clientWidth, behavior: 'smooth' });
-        var dots = dotsBox.children;
-        for (var d = 0; d < dots.length; d++) dots[d].classList.toggle('active', d === current);
-      }
-
-      function next() { if (slides.length) goTo(current + 1); }
-
-      function restart() {
-        if (timer) clearInterval(timer);
-        timer = setInterval(next, 6000);
-      }
-
-      window.moveCarousel = function (dir) { goTo(current + dir); restart(); };
-      window.addEventListener('resize', function () {
-        track.scrollTo({ left: current * track.clientWidth, behavior: 'auto' });
+      carousel.querySelector('.carousel-prev').addEventListener('click', function () { show(current - 1, true); });
+      carousel.querySelector('.carousel-next').addEventListener('click', function () { show(current + 1, true); });
+      controls.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        show(current + (event.key === 'ArrowLeft' ? -1 : 1), true);
       });
-
-      buildDots();
-      restart();
+      show(0, false);
+      track.removeAttribute('tabindex');
+      carousel.classList.add('is-ready');
+      controls.hidden = false;
     })();
   </script>
 
